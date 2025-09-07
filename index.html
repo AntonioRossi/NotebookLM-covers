@@ -178,9 +178,14 @@
             <label class="shad-label" for="coverImage">Cover Image (e.g., cover.jpg — square recommended)</label>
             <input type="file" id="coverImage" accept="image/*" class="shad-input" />
 
-            <button onclick="generateVideoCommand()" class="shad-btn shad-btn-primary mt-6 w-full">
-                Generate Optimized FFmpeg Command
-            </button>
+            <div class="flex gap-3 mt-6">
+                <button onclick="generateVideoCommand()" class="shad-btn shad-btn-primary flex-1">
+                    Generate Optimized FFmpeg Command
+                </button>
+                <button onclick="generateHardCompressCommand()" class="shad-btn shad-btn-success flex-1">
+                    ⚡ Hard Compress (Smallest Size)
+                </button>
+            </div>
 
             <div id="output" class="shad-output hidden"></div>
 
@@ -197,6 +202,16 @@
                     <li>✅ Audio optimized for MP4 container (MP3→AAC, M4A copied)</li>
                     <li>✅ Uses "veryslow" preset for max compression</li>
                     <li>✅ Cross-platform: Works on Windows, macOS, and Linux</li>
+                </ul>
+
+                <h3 class="mt-4">⚡ Hard Compress Mode</h3>
+                <ul>
+                    <li>🔥 CRF 40 — much more aggressive compression</li>
+                    <li>🔥 0.5 fps — half the frame rate for even smaller files</li>
+                    <li>🔥 480x480 resolution — smaller than mobile</li>
+                    <li>🔥 64k AAC audio — very low bitrate</li>
+                    <li>🔥 Ultrafast preset — quick encoding, smaller files</li>
+                    <li>🔥 22kHz sample rate — reduced audio quality</li>
                 </ul>
                 <h3 class="mt-4">🔧 Installation & Usage</h3>
                 <ul>
@@ -275,6 +290,77 @@
             }
 
             outputDiv.textContent = `# Optimized for small size — run in terminal/command prompt:\n\n${command}${platformNote}`;
+            outputDiv.classList.remove('hidden');
+
+            // Show and configure copy button
+            copyBtn.classList.remove('hidden');
+            copyBtn.onclick = () => {
+                navigator.clipboard.writeText(command).then(() => {
+                    const originalText = copyBtn.textContent;
+                    copyBtn.textContent = "✅ Copied!";
+                    copyBtn.classList.replace('bg-green-600', 'bg-emerald-600');
+                    setTimeout(() => {
+                        copyBtn.textContent = originalText;
+                        copyBtn.classList.replace('bg-emerald-600', 'bg-green-600');
+                    }, 2000);
+                }).catch(err => {
+                    alert("Failed to copy: " + err);
+                });
+            };
+        }
+
+        function generateHardCompressCommand() {
+            const audioInput = document.getElementById('audioFile');
+            const imageInput = document.getElementById('coverImage');
+            const outputDiv = document.getElementById('output');
+            const copyBtn = document.getElementById('copyBtn');
+
+            if (!audioInput.files.length || !imageInput.files.length) {
+                alert("⚠️ Please select both an audio file and a cover image.");
+                return;
+            }
+
+            const audioFile = audioInput.files[0].name;
+            const coverImage = imageInput.files[0].name;
+
+            // Generate output filename
+            const lastDot = audioFile.lastIndexOf('.');
+            const baseName = lastDot > 0 ? audioFile.substring(0, lastDot) : audioFile;
+            const outputVideo = `${baseName}_podcast_ultra.mp4`;
+
+            // Detect audio format and choose aggressive compression
+            const audioExtension = audioFile.toLowerCase().split('.').pop();
+            let audioCodec;
+
+            // For hard compression, always re-encode audio to lowest possible bitrate
+            if (audioExtension === 'mp3' || audioExtension === 'm4a' || audioExtension === 'aac') {
+                audioCodec = '-c:a aac -b:a 64k -ar 22050'; // Very low bitrate and sample rate
+            } else {
+                audioCodec = '-c:a aac -b:a 64k -ar 22050'; // Default to aggressive compression
+            }
+
+            // Ultra-aggressive FFmpeg command for maximum compression
+            const command = `ffmpeg -y \\
+  -loop 1 -framerate 0.5 -i "${coverImage}" \\
+  -i "${audioFile}" \\
+  -c:v libx264 -preset ultrafast -tune stillimage -crf 40 -keyint_min 300 \\
+  ${audioCodec} \\
+  -shortest \\
+  -vf "scale=480:480:force_original_aspect_ratio=decrease,pad=480:480:(ow-iw)/2:(oh-ih)/2,format=yuv420p" \\
+  -movflags +faststart \\
+  -avoid_negative_ts make_zero \\
+  "${outputVideo}"`;
+
+            // Platform-specific notes
+            let platformNote = '';
+            const userAgent = navigator.userAgent.toLowerCase();
+            if (userAgent.includes('windows')) {
+                platformNote = '\n\n# Windows users: If using cmd.exe, replace \\ with ^ for line continuation';
+            } else if (userAgent.includes('linux')) {
+                platformNote = '\n\n# Linux users: Make sure to install ffmpeg with your package manager';
+            }
+
+            outputDiv.textContent = `# ⚡ ULTRA COMPRESSED — Smallest possible size! Run in terminal:\n\n${command}${platformNote}`;
             outputDiv.classList.remove('hidden');
 
             // Show and configure copy button
