@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>🎬 Create SMALL Video Wrapper for a Podcast — shadcn/ui Style</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Inter font (shadcn default) -->
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    <style>
+        :root {
+            --font-sans: 'Inter', sans-serif;
+        }
+        body {
+            font-family: var(--font-sans);
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        }
+
+        .shad-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            background-color: white;
+            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        }
+        .shad-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgb(59 130 246 / 0.1);
+        }
+
+        .shad-btn {
+            padding-left: 1rem;
+            padding-right: 1rem;
+            padding-top: 0.625rem;
+            padding-bottom: 0.625rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            color: white;
+            transition: all 0.15s ease-in-out;
+        }
+        .shad-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgb(59 130 246 / 0.5);
+        }
+
+        .shad-btn-primary {
+            background-color: #2563eb;
+        }
+        .shad-btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+        .shad-btn-primary:focus {
+            box-shadow: 0 0 0 2px rgb(59 130 246 / 0.5);
+        }
+
+        .shad-btn-success {
+            background-color: #16a34a;
+        }
+        .shad-btn-success:hover {
+            background-color: #15803d;
+        }
+        .shad-btn-success:focus {
+            box-shadow: 0 0 0 2px rgb(34 197 94 / 0.5);
+        }
+
+        .shad-btn:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+        .shad-btn:disabled:hover {
+            background-color: #9ca3af;
+        }
+
+        .shad-card {
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+            background-color: white;
+            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        }
+
+        .shad-label {
+            display: block;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            font-weight: 500;
+            color: #374151;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .shad-output {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.375rem;
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            color: #1f2937;
+            white-space: pre-wrap;
+        }
+
+        .shad-status {
+            margin-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 1rem;
+        }
+
+        .shad-status h3 {
+            font-weight: 500;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .shad-status ul {
+            list-style-type: disc;
+            margin-left: 1.25rem;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            color: #4b5563;
+        }
+        .shad-status ul li {
+            margin-bottom: 0.25rem;
+        }
+        .shad-status ul li:last-child {
+            margin-bottom: 0;
+        }
+
+        .shad-status code {
+            background-color: #e5e7eb;
+            padding-left: 0.375rem;
+            padding-right: 0.375rem;
+            padding-top: 0.125rem;
+            padding-bottom: 0.125rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            line-height: 1rem;
+        }
+
+        .hero-icon {
+            width: 28px;
+            height: 28px;
+            color: #1d4ed8;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl">
+        <div class="shad-card">
+            <div class="flex items-center gap-3 mb-6">
+                <svg class="hero-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                    <line x1="7" y1="2" x2="7" y2="22"></line>
+                    <line x1="17" y1="2" x2="17" y2="22"></line>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <line x1="2" y1="7" x2="7" y2="7"></line>
+                    <line x1="2" y1="17" x2="7" y2="17"></line>
+                    <line x1="17" y1="7" x2="22" y2="7"></line>
+                    <line x1="17" y1="17" x2="22" y2="17"></line>
+                </svg>
+                <h1 class="text-2xl font-bold">Create SMALL Video Wrapper for a Podcast</h1>
+            </div>
+
+            <p class="text-gray-600 mb-6">
+                Select your audio and cover image. We’ll generate an optimized FFmpeg command to create a small video file that shows your cover — without doubling the size! Works on Windows, macOS, and Linux.
+            </p>
+
+            <label class="shad-label" for="audioFile">Audio File (supports MP3, M4A, AAC, and more)</label>
+            <input type="file" id="audioFile" accept="audio/*" class="shad-input" />
+
+            <label class="shad-label" for="coverImage">Cover Image (e.g., cover.jpg — square recommended)</label>
+            <input type="file" id="coverImage" accept="image/*" class="shad-input" />
+
+            <button onclick="generateVideoCommand()" class="shad-btn shad-btn-primary mt-6 w-full">
+                Generate Optimized FFmpeg Command
+            </button>
+
+            <div id="output" class="shad-output hidden"></div>
+
+            <button id="copyBtn" class="shad-btn shad-btn-success mt-3 w-full hidden">
+                📋 Copy Command to Clipboard
+            </button>
+
+            <div class="shad-status">
+                <h3>📌 Why This Is Smaller</h3>
+                <ul>
+                    <li>✅ 1 frame per second (not 30!)</li>
+                    <li>✅ CRF 28 — perfect for static images</li>
+                    <li>✅ 720x720 resolution — ideal for mobile</li>
+                    <li>✅ Audio optimized for MP4 container (MP3→AAC, M4A copied)</li>
+                    <li>✅ Uses "veryslow" preset for max compression</li>
+                    <li>✅ Cross-platform: Works on Windows, macOS, and Linux</li>
+                </ul>
+                <h3 class="mt-4">🔧 Installation & Usage</h3>
+                <ul>
+                    <li><strong>Install FFmpeg:</strong></li>
+                    <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                        <li><strong>macOS:</strong> <code>brew install ffmpeg</code></li>
+                        <li><strong>Windows:</strong> <code>choco install ffmpeg</code> or <code>winget install ffmpeg</code></li>
+                        <li><strong>Ubuntu/Debian:</strong> <code>sudo apt update && sudo apt install ffmpeg</code></li>
+                        <li><strong>Fedora/CentOS:</strong> <code>sudo dnf install ffmpeg</code> or <code>sudo yum install ffmpeg</code></li>
+                        <li><strong>Other Linux:</strong> Use your package manager or download from <a href="https://ffmpeg.org/download.html" target="_blank" style="color: #3b82f6;">ffmpeg.org</a></li>
+                    </ul>
+                    <li><strong>Run the command:</strong> Copy and paste the generated FFmpeg command in your terminal/command prompt in the same folder as your audio and image files.</li>
+                    <li><strong>Share the video:</strong> Upload the generated <code>.mp4</code> file — your cover image will show as the thumbnail. for example in WhatsApp!</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="mt-6 text-center text-xs text-gray-500">
+            Built with ❤️ — Now your video is only slightly larger than the original audio!
+        </div>
+    </div>
+
+    <script>
+        function generateVideoCommand() {
+            const audioInput = document.getElementById('audioFile');
+            const imageInput = document.getElementById('coverImage');
+            const outputDiv = document.getElementById('output');
+            const copyBtn = document.getElementById('copyBtn');
+
+            if (!audioInput.files.length || !imageInput.files.length) {
+                alert("⚠️ Please select both an audio file and a cover image.");
+                return;
+            }
+
+            const audioFile = audioInput.files[0].name;
+            const coverImage = imageInput.files[0].name;
+
+            // Generate output filename
+            const lastDot = audioFile.lastIndexOf('.');
+            const baseName = lastDot > 0 ? audioFile.substring(0, lastDot) : audioFile;
+            const outputVideo = `${baseName}_podcast.mp4`;
+
+            // Detect audio format and choose appropriate codec
+            const audioExtension = audioFile.toLowerCase().split('.').pop();
+            let audioCodec;
+
+            // For MP3 files, we need to re-encode to AAC for MP4 compatibility
+            // For M4A/AAC files, we can copy the stream directly
+            if (audioExtension === 'mp3') {
+                audioCodec = '-c:a aac -b:a 128k';
+            } else if (audioExtension === 'm4a' || audioExtension === 'aac') {
+                audioCodec = '-c:a copy';
+            } else {
+                // For other formats, try copy first, fallback to AAC
+                audioCodec = '-c:a copy';
+            }
+
+            // Optimized FFmpeg command for minimal file size
+            const command = `ffmpeg -y \\
+  -loop 1 -framerate 1 -i "${coverImage}" \\
+  -i "${audioFile}" \\
+  -c:v libx264 -preset veryslow -tune stillimage -crf 28 \\
+  ${audioCodec} \\
+  -shortest \\
+  -vf "scale=720:720:force_original_aspect_ratio=decrease,pad=720:720:(ow-iw)/2:(oh-ih)/2,format=yuv420p" \\
+  -movflags +faststart \\
+  "${outputVideo}"`;
+
+            // Platform-specific notes
+            let platformNote = '';
+            const userAgent = navigator.userAgent.toLowerCase();
+            if (userAgent.includes('windows')) {
+                platformNote = '\n\n# Windows users: If using cmd.exe, replace \\ with ^ for line continuation';
+            } else if (userAgent.includes('linux')) {
+                platformNote = '\n\n# Linux users: Make sure to install ffmpeg with your package manager';
+            }
+
+            outputDiv.textContent = `# Optimized for small size — run in terminal/command prompt:\n\n${command}${platformNote}`;
+            outputDiv.classList.remove('hidden');
+
+            // Show and configure copy button
+            copyBtn.classList.remove('hidden');
+            copyBtn.onclick = () => {
+                navigator.clipboard.writeText(command).then(() => {
+                    const originalText = copyBtn.textContent;
+                    copyBtn.textContent = "✅ Copied!";
+                    copyBtn.classList.replace('bg-green-600', 'bg-emerald-600');
+                    setTimeout(() => {
+                        copyBtn.textContent = originalText;
+                        copyBtn.classList.replace('bg-emerald-600', 'bg-green-600');
+                    }, 2000);
+                }).catch(err => {
+                    alert("Failed to copy: " + err);
+                });
+            };
+        }
+    </script>
+</body>
+</html>
